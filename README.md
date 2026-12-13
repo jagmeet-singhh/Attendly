@@ -78,43 +78,6 @@ attendly/
 ├── .env.example
 └── vitest.config.ts
 ```
-
----
-
-## Getting Started
-
-### Option 1: Local Prototype Mode (No External Keys Required)
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   *(On Windows PowerShell if `npm.ps1` execution is restricted, use `npm.cmd run dev`.)*
-3. Open `http://localhost:3000` and click **Open Interactive Prototype (Demo Student)**.
-4. To test end-of-class notifications:
-   - Go to **Notifications** (`/settings/notifications`)
-   - Click **Enable notifications** and grant browser permission
-   - Click **Send test notification** or **Schedule 5s demo class & notify**
-5. To test AI extraction on your own timetable photo/PDF, add `GEMINI_API_KEY` to `.env.local` (or click **Load sample college timetable** in `/timetable/import`).
-
-### Option 2: Production Setup (Supabase + Gemini + Vercel)
-
-1. Copy `.env.example` to `.env.local` and configure:
-   - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY` *(server-only)*
-   - `GEMINI_API_KEY` *(server-only)*
-   - `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (generate via `npx web-push generate-vapid-keys`)
-   - `CRON_SECRET`
-2. Apply `supabase/migrations/001_initial_schema.sql` in your Supabase project to create all tables, Row Level Security policies, private `timetable-uploads` storage bucket, and the `claim_due_notification_outbox` RPC.
-3. Deploy the Supabase Edge Functions (`generate-occurrences` and `send-web-reminders`) and configure Supabase Cron to call `send-web-reminders` every minute with `Authorization: Bearer <CRON_SECRET>`.
-4. Deploy the Next.js application over HTTPS (e.g., Vercel).
-
----
-
 ## Available Scripts
 
 | Command | Description |
@@ -127,9 +90,3 @@ attendly/
 | `npm test` | Run Vitest unit tests |
 
 ---
-
-## Web Push Notes & Limitations
-
-- Web Push requires **HTTPS** in production (`http://localhost` works for local development).
-- On **iOS / iPadOS** (Safari 16.4+), Web Push requires adding Attendly to the Home Screen first and granting permission from the Home Screen app.
-- Notification delivery depends on browser, OS, network, and battery/power-management settings. The Dashboard **Attendance to update** list provides an always-available fallback for any missed reminders.
